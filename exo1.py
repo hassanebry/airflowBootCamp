@@ -13,3 +13,12 @@ with dag (
         task_id="tache1",
         bash_command="echo 'Bonjour depuis Airflow'",
     )
+
+    tache2 = BashOperator(
+        task_id="tache2",
+        bash_command="""
+            echo "Valeur Tache1 depuis XCom : {{ ti.xcom_pull(task_ids='tache1')}}
+        """
+    )
+
+    tache1 >> tache2
