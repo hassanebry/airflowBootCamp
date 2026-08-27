@@ -1,27 +1,15 @@
 from airflow import DAG
 from airflow.operators.bash_operator import BashOperator
-
-def hello_airflow(ti=None):
-    print("Bonjour depuis Airflow")
-    execute_my_script = BashOperator(
-        task_id="hello_airflow",
-        bash_command="echo Bonjour depuis Airflow",
-    )
+from datetime import datetime
 
 with dag (
-    name="hello_airflow",
-    default_args = {
-        "owner": "airflow",
-        "depends_on_past": False,
-        "retries": 3
-    },
+    dag_id="hello_airflow",
+    start_date=datetime(2026, 8, 27),
+    schedule=None,
     catchup=False,
-    description="Hello Airflow",
-    max_active_runs=1,
-    ):
-    task1 = BashOperator(
-        task_id="hello_airflow",
-        bash_command="echo Bonjour depuis Airflow",
+    tags=["exo1"],
+):
+    tache1 = BashOperator(
+        task_id="tache1",
+        bash_command="echo 'Bonjour depuis Airflow'",
     )
-
-    task1
