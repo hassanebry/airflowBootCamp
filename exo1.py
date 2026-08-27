@@ -1,8 +1,8 @@
-from airflow import DAG
+from airflow.sdk import DAG
 from airflow.operators.bash import BashOperator
 from datetime import datetime
 
-with dag (
+with DAG(
     dag_id="hello_airflow",
     start_date=datetime(2026, 8, 27),
     schedule=None,
