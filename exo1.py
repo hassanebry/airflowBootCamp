@@ -1,4 +1,5 @@
 from airflow import DAG
+from airflow.operators.bash_operator import BashOperator
 
 def hello_airflow(ti=None):
     print("Bonjour depuis Airflow")
